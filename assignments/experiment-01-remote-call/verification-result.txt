@@ -1,0 +1,7 @@
+JMU 分布式系统实验一 · 本地验证记录
+
+验证命令：uv run python tests/run_all.py
+结果：HTTP、XML-RPC、Pyro5、gRPC 全部通过
+最终输出：4/4 checks passed.
+
+说明：本文件只记录本次本地验证，不替代老师要求的实验报告或截图。
