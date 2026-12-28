@@ -1,6 +1,6 @@
 # JMU-FengBuShi-Study
 
-分布式系统交互学习手册。依据课程八章 PPT，按照问题与前置依赖重新组织为 32 个课时。
+分布式系统交互学习手册。依据课程八章 PPT、学习方法材料和实验一要求，按照问题与前置依赖重新组织为 32 个课时。
 
 ## 使用
 
@@ -22,6 +22,8 @@ npm start
 - 可选理解题、错题解析、概念翻转卡与课时收藏。
 - 沉浸阅读、字号调节、深色模式、手机适配与打印样式。
 - 课时笔记自动保存，学习记录导出与合并导入。
+- 实验一工作台，沿 HTTP、XML-RPC、Pyro5、gRPC 完成同一成绩查询业务。
+- 作业源码位于 `assignments/experiment-01-remote-call/`，包含 `uv` 环境、四种服务和 `tests/run_all.py`。
 
 学习数据只保存在当前浏览器的 localStorage。清理浏览数据、换设备或更换网站域名后不会自动迁移，请用「我的笔记」页面导出备份。已读与答题记录只描述相应操作，不代表长期掌握。
 
@@ -33,6 +35,9 @@ dist/
   models.js                    可测试的教学模型
   content/ch01.json … ch08.json 课程正文与理解题
   content/method.json          学习方法
+  content/assignment-01.json  实验一复习路线与验收清单
+assignments/
+  experiment-01-remote-call/  可运行的实验一工作目录
 scripts/
   serve.mjs                    本地静态服务器
   check.mjs                    内容完整性与引用检查
@@ -41,6 +46,8 @@ tests/
 evidence/
   chapters-*.md                内部来源映射和内容更正
   review-*.md                  独立复审记录
+  assignment-01-analysis.md    实验 PDF 要求分析
+  content-integration-audit.md 资料融合审计
 ```
 
 原始课件、全文转写、渲染页与联系图不提交到仓库。来源审查记录用于维护内容，未作为正文导航的一部分。
@@ -50,8 +57,13 @@ evidence/
 ```sh
 npm run check
 npm test
+
+# 实验一，需安装 uv 和 Python 3.10+
+cd assignments/experiment-01-remote-call
+uv sync --python 3.12
+uv run python tests/run_all.py
 ```
 
 实验省略了真实网络、集群存储与生产环境的性能细节；各实验内注明具体假设。正文对原课件中的部分简化表述做了准确限定。一手资料核验与来源覆盖记录见 `evidence/`。
 
-课程讲解和前端后续均可直接编辑。课时内容采用结构化 JSON，新增小节不需要修改页面代码。
+课程讲解和前端后续均可直接编辑。课时内容采用结构化 JSON，新增小节不需要修改页面代码。实验目录保留老师 PDF 中可确定的接口、端口和验收边界，提交前仍需核对老师后续通知是否要求报告、截图或生成文件。

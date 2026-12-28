@@ -16,4 +16,6 @@ for(let n=1;n<=8;n++){
 }
 const method=JSON.parse(await readFile(new URL('../dist/content/method.json',import.meta.url),'utf8'));
 assert.ok(method.title&&method.intro&&method.sections.length);
-console.log(JSON.stringify({chapters:8,lessons:ids.size,sections,questions,contentCharacters:chars,valid:true},null,2));
+const assignment=JSON.parse(await readFile(new URL('../dist/content/assignment-01.json',import.meta.url),'utf8'));
+assert.equal(assignment.id,'assignment-01');assert.equal(assignment.route.length,6);assert.equal(assignment.implementations.length,4);assert.ok(assignment.checks.length>=5);
+console.log(JSON.stringify({chapters:8,lessons:ids.size,sections,questions,contentCharacters:chars,assignment:true,valid:true},null,2));

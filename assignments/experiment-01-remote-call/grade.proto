@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package gradelab;
+
+service GradeService {
+  rpc ReadGrade (GradeRequest) returns (GradeReply);
+}
+
+message GradeRequest {
+  string student_id = 1;
+}
+
+message GradeReply {
+  bool found = 1;
+  int32 grade = 2;
+}

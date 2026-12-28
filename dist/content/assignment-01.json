@@ -1,0 +1,46 @@
+{
+  "id": "assignment-01",
+  "title": "实验一 · 远程调用编程实践",
+  "subtitle": "同一业务，四种调用路径",
+  "question": "当查询成绩的业务函数不变，调用框架变化时，参数、契约和失败边界会怎样变化？",
+  "intro": "这份实验把第二章的 RPC、编解码、绑定和超时落到可运行代码。四种实现共享同一份成绩数据和同一组查询用例，比较重点是调用路径的变化。",
+  "source": "老师提供的实验一 PDF",
+  "route": [
+    {"id":"01","title":"先固定业务语义","text":"用 UTF-8 CSV 保存学号和成绩。学号按字符串读取，成绩 0 仍然是有效结果。"},
+    {"id":"02","title":"手写 HTTP 边界","text":"分别用 GET 和 POST 传入 student_id，观察 URL、表单、状态码和 JSON。"},
+    {"id":"03","title":"换成远程函数","text":"XML-RPC 注册 query_grade，比较函数名绑定和自动序列化。"},
+    {"id":"04","title":"换成远程对象","text":"Pyro5 通过对象 ID 和 URI 获得代理，再调用暴露的方法。"},
+    {"id":"05","title":"写出接口契约","text":"gRPC 用 grade.proto 描述请求和回复，生成 stub 后调用 ReadGrade。"},
+    {"id":"06","title":"统一验收","text":"用 run_all.py 依次启动服务、等待 ready、运行客户端并清理进程。"}
+  ],
+  "implementations": [
+    {"name":"HTTP","port":"8611","contract":"/grade · GET / POST","encoding":"查询串或表单 → JSON","boundary":"200 / 404 / 400 / 415"},
+    {"name":"XML-RPC","port":"8612","contract":"/RPC2 · query_grade","encoding":"XML-RPC 自动编解码","boundary":"远程函数注册与返回字典"},
+    {"name":"Pyro5","port":"8613","contract":"dzh.grade.202321396122","encoding":"对象代理与 URI","boundary":"@expose、对象 ID、超时"},
+    {"name":"gRPC","port":"8614","contract":"GradeService.ReadGrade","encoding":"Protobuf 生成消息","boundary":"found 字段、超时、代码生成"}
+  ],
+  "checks": [
+    "四种服务复用同一个 find_grade 语义",
+    "000000000086 保留前导零并查到 86",
+    "000000000001 返回 found=true、grade=0",
+    "000000000000 返回 found=false",
+    "HTTP 同时覆盖 GET、POST、空学号和非法 Content-Type",
+    "gRPC 先由 grade.proto 生成 Python 文件",
+    "tests/run_all.py 最后显示 4/4 checks passed"
+  ],
+  "files": [
+    "pyproject.toml",
+    "grades.csv / grades.py / grade_checks.py",
+    "http_server.py / http_client.py",
+    "xmlrpc_server.py / xmlrpc_client.py",
+    "pyro_server.py / pyro_client.py",
+    "grade.proto / grpc_server.py / grpc_client.py",
+    "tests/run_all.py"
+  ],
+  "reflection": [
+    "为什么学号必须是字符串？",
+    "为什么 grade=0 不能代表查不到？",
+    "四种实现里，哪一层负责序列化和接口约束？",
+    "客户端超时后，哪些结果仍然未知？"
+  ]
+}
