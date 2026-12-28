@@ -119,7 +119,7 @@ document.addEventListener('click',e=>{
     case'bookmark':if(!current)break;state.saved=state.saved.includes(current.id)?state.saved.filter(x=>x!==current.id):[...state.saved,current.id];persist();a.classList.toggle('saved',state.saved.includes(current.id));a.textContent=state.saved.includes(current.id)?'已收藏':'收藏';break;
     case'focus':document.body.classList.toggle('focus');a.textContent=document.body.classList.contains('focus')?'退出专注':'专注阅读';updateScroll();break;
     case'complete':if(!current)break;state.done=state.done.includes(current.id)?state.done.filter(x=>x!==current.id):[...state.done,current.id];persist();a.textContent=state.done.includes(current.id)?'✓ 已读 · 取消标记':'标记为已读';$('.side-meta span:last-child').textContent=`${state.done.length} / ${lessons.length}`;$('.small-progress i').style.width=`${state.done.length/lessons.length*100}%`;toast('阅读标记已更新');break;
-    case'flip':{const p=a.querySelector('p');p.hidden=!p.hidden;a.setAttribute('aria-expanded',!p.hidden);a.querySelector('small').textContent=p.hidden?'点击展开解释':'点击收起解释';break;}
+    case'flip':{const p=a.closest('.term-card')?.querySelector('p');if(!p)break;p.hidden=!p.hidden;a.setAttribute('aria-expanded',!p.hidden);a.textContent=p.hidden?'显示参考解释':'收起参考解释';break;}
     case'export':{const blob=new Blob([JSON.stringify({...state,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='JMU-分布式系统-学习记录.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('学习记录已导出');break;}
   }
 });
