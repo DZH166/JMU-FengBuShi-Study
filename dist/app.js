@@ -26,7 +26,8 @@ const navs=[['home','学习总览','home'],['map','课程地图','map'],['assign
 function chapterFor(l){return chapters.find(c=>c.lessons.some(x=>x.id===l?.id));}
 function progressSnapshot(){
   const validDone=state.done.filter(id=>lessons.some(l=>l.id===id));
-  const next=lessons.find(l=>!validDone.includes(l.id))||lessons[lessons.length-1];
+  const last=lessons.find(l=>l.id===state.last);
+  const next=(last&&!validDone.includes(last)?last:lessons.find(l=>!validDone.includes(l.id)))||lessons[lessons.length-1];
   const done=validDone.length,total=lessons.length;
   const stages=[lessons.slice(0,12),lessons.slice(12,24),lessons.slice(24)];
   return {done,total,percent:total?Math.round(done/total*100):0,next,stages:stages.map(items=>({done:items.filter(l=>validDone.includes(l.id)).length,total:items.length,percent:Math.round(items.filter(l=>validDone.includes(l.id)).length/items.length*100)}))};
